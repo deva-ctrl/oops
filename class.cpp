@@ -847,123 +847,168 @@
 //     return 0;
 // }
 
+// #include <iostream>
+// #include <string>
+// #include <fstream>
+// #include <locale>
+// using namespace std;
+
+// class Bank
+// {
+// private:
+//     int pin;
+//     double balance;
+//     string holderName;
+
+//     bool authenticate(int input)
+//     {
+//         return input == pin;
+//     }
+
+// public:
+//     // Constructor
+//     Bank(string name, int pin, int initialBalance = 0)
+//         : holderName(name), pin(pin), balance(initialBalance) {}
+
+//     string checkBalance(int inputPin)
+//     {
+//         if (authenticate(inputPin))
+//         {
+//             return "Balance: Rs:" + to_string(balance);
+//         }
+//         else
+//         {
+//             return "Authentication failed. Incorrect PIN.";
+//         }
+//     }
+
+//     string deposit(int amount)
+//     {
+//         if (amount > 0)
+//         {
+//             balance += amount;
+//             saveToFile(); // Save changes to file
+//             return "✅ Rs:" + to_string(amount) + " deposited successfully";
+//         }
+//         else
+//         {
+//             return "Invalid deposit amount.";
+//         }
+//     }
+
+//     // Save bank data to file
+//     void saveToFile()
+//     {
+//         ofstream file(holderName + ".txt");
+//         if (file.is_open())
+//         {
+//             file << holderName << endl;
+//             file << pin << endl;
+//             file << balance << endl;
+//         }
+//     }
+
+//     // Load bank data from file
+//     void loadFromFile()
+//     {
+//         ifstream file(holderName + ".txt");
+//         if (file.is_open())
+//         {
+//             string nameFromFile;
+//             int pinFromFile;
+//             double balanceFromFile;
+
+//             getline(file, nameFromFile);
+//             file >> pinFromFile;
+//             file >> balanceFromFile;
+
+//             holderName = nameFromFile;
+//             pin = pinFromFile;
+//             balance = balanceFromFile;
+//         }
+//     }
+// };
+
+// // Global objects
+// Bank devaSingh("Deva Singh", 1234, 0);
+// Bank mohitKumar("Mohit Kumar", 5678, 0);
+
+// void depositDeva(int inputMoney)
+// {
+//     cout << devaSingh.deposit(inputMoney) << endl;
+// }
+
+// void balanceDeva(int input)
+// {
+//     cout << devaSingh.checkBalance(input) << endl;
+// }
+
+// void depositMohit(int inputMoney)
+// {
+//     cout << mohitKumar.deposit(inputMoney) << endl;
+// }
+
+// void balanceMohit(int input)
+// {
+//     cout << mohitKumar.checkBalance(input) << endl;
+// }
+
+// int main()
+// {
+//     // Load existing balances
+//     devaSingh.loadFromFile();
+//     mohitKumar.loadFromFile();
+
+//     depositDeva(500);
+//     balanceDeva(1234);
+
+//     depositMohit(1000);
+//     balanceMohit(5678);
+
+//     return 0;
+// }
 #include <iostream>
 #include <string>
-#include <fstream>
-#include <locale>
 using namespace std;
-
-class Bank
+class person
 {
-private:
-    int pin;
-    double balance;
-    string holderName;
-
-    bool authenticate(int input)
-    {
-        return input == pin;
-    }
-
 public:
-    // Constructor
-    Bank(string name, int pin, int initialBalance = 0)
-        : holderName(name), pin(pin), balance(initialBalance) {}
+    string name;
+    int age;
+    long long rollNo;
 
-    string checkBalance(int inputPin)
+    person(string name, int age, long long rollNo)
     {
-        if (authenticate(inputPin))
-        {
-            return "Balance: Rs:" + to_string(balance);
-        }
-        else
-        {
-            return "Authentication failed. Incorrect PIN.";
-        }
-    }
-
-    string deposit(int amount)
-    {
-        if (amount > 0)
-        {
-            balance += amount;
-            saveToFile(); // Save changes to file
-            return "✅ Rs:" + to_string(amount) + " deposited successfully";
-        }
-        else
-        {
-            return "Invalid deposit amount.";
-        }
-    }
-
-    // Save bank data to file
-    void saveToFile()
-    {
-        ofstream file(holderName + ".txt");
-        if (file.is_open())
-        {
-            file << holderName << endl;
-            file << pin << endl;
-            file << balance << endl;
-        }
-    }
-
-    // Load bank data from file
-    void loadFromFile()
-    {
-        ifstream file(holderName + ".txt");
-        if (file.is_open())
-        {
-            string nameFromFile;
-            int pinFromFile;
-            double balanceFromFile;
-
-            getline(file, nameFromFile);
-            file >> pinFromFile;
-            file >> balanceFromFile;
-
-            holderName = nameFromFile;
-            pin = pinFromFile;
-            balance = balanceFromFile;
-        }
+        this->name = name;
+        this->age = age;
+        this->rollNo = rollNo;
     }
 };
-
-// Global objects
-Bank devaSingh("Deva Singh", 1234, 0);
-Bank mohitKumar("Mohit Kumar", 5678, 0);
-
-void depositDeva(int inputMoney)
+class student : public person
 {
-    cout << devaSingh.deposit(inputMoney) << endl;
-}
-
-void balanceDeva(int input)
-{
-    cout << devaSingh.checkBalance(input) << endl;
-}
-
-void depositMohit(int inputMoney)
-{
-    cout << mohitKumar.deposit(inputMoney) << endl;
-}
-
-void balanceMohit(int input)
-{
-    cout << mohitKumar.checkBalance(input) << endl;
-}
-
+public:
+    double *cgpaPtr;
+    student(string name, int age, long long rollNo, double cgpa) : person(name, age, rollNo)
+    {
+        this->cgpaPtr = new double(); // dynamically allocate memory for cgpa
+        *cgpaPtr = cgpa;
+    }
+    void getInfo()
+    {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Roll No: " << rollNo << endl;
+        cout << "CGPA: " << *cgpaPtr << endl;
+    }
+    ~student()
+    {
+        delete cgpaPtr; // free allocated memory
+    }
+};
 int main()
 {
-    // Load existing balances
-    devaSingh.loadFromFile();
-    mohitKumar.loadFromFile();
-
-    depositDeva(500);
-    balanceDeva(1234);
-
-    depositMohit(1000);
-    balanceMohit(5678);
-
+    person p("Deva singh", 20, 23001050008);
+    student s("Deva singh", 20, 23001050008, 8.5);
+    s.getInfo();
     return 0;
 }
